@@ -8,17 +8,14 @@ import { useState } from "react";
 export const Todolist = () => {
   const [inputvalue, setInputvalue] = useState("");
   const [editId, setEditId] = useState(null);
-
   const [toggle, setToggle] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
     return savedTheme === "dark";
   });
-
   const [todos, setTodos] = useState(() => {
     const savedTodos = localStorage.getItem("todos");
     return savedTodos ? JSON.parse(savedTodos) : [];
   });
-
   const [currentPage, setCurrentPage] = useState(1);
   const todosPerPage = 5;
   const indexOfLastTodo = currentPage * todosPerPage;
@@ -29,14 +26,11 @@ export const Todolist = () => {
   const nextPage = () => {
     if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
   };
-
   const prevPage = () => {
     if (currentPage > 1) setCurrentPage((prev) => prev - 1);
   };
-
   const addTask = () => {
     if (!inputvalue.trim()) return;
-
     if (editId !== null) {
       const updatedTodos = todos.map((todo) =>
         todo.id === editId ? { ...todo, name: inputvalue } : todo
@@ -47,40 +41,30 @@ export const Todolist = () => {
       const inputdata = { id: Date.now(), name: inputvalue };
       setTodos([...todos, inputdata]);
     }
-
     setInputvalue("");
   };
-
   const clearTodos = () => {
     setTodos([]);
     setCurrentPage(1);
   };
-
   localStorage.setItem("todos", JSON.stringify(todos));
-
   const handleInputChange = (e) => {
     setInputvalue(e.target.value);
   };
-
   const toggleTheme = () => {
     const newTheme = !toggle;
     setToggle(newTheme);
     localStorage.setItem("theme", newTheme ? "dark" : "light");
   };
-
   const deleteTodo = (index) => {
     const globalIndex = indexOfFirstTodo + index;
     const updatedTodos = todos.filter((_, i) => i !== globalIndex);
-
-    // Check if current page becomes empty after deletion
     const remainingItemsOnPage = updatedTodos.slice(indexOfFirstTodo, indexOfLastTodo);
     if (remainingItemsOnPage.length === 0 && currentPage > 1) {
-      setCurrentPage(currentPage - 1); // Go to previous page
+      setCurrentPage(currentPage - 1);
     }
-
     setTodos(updatedTodos);
   };
-
   const editTodo = (id) => {
     const todoToEdit = todos.find((todo) => todo.id === id);
     if (todoToEdit) {
@@ -88,7 +72,6 @@ export const Todolist = () => {
       setEditId(id);
     }
   };
-
   const todocompleted = (id) => {
     const updatedTodos = todos.map((todo) =>
       todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -112,19 +95,19 @@ export const Todolist = () => {
       <div
         className={`${
           toggle ? "bg-gray-900 text-white" : "bg-white text-black"
-        } min-h-screen flex items-center flex-col gap-4 transition-all duration-300`}
+        } min-h-screen flex items-center flex-col gap-4 transition-all duration-300 px-4`}
       >
-        <h1 className="text-3xl font-bold mt-8">Todo Input</h1>
+        <h1 className="text-3xl font-bold mt-8 text-center">Todo Input</h1>
         <div
           className={`${
             toggle
               ? "border border-white text-white"
               : "bg-white border-black border text-black"
           } 
-        border border-black p-[25px] flex items-center justify-between flex-col gap-7`}
+        border p-6 flex items-center justify-between flex-col gap-7 w-full max-w-2xl`}
         >
-          <div className="flex items-center">
-            <div className=" bg-[#16a3b7] w-[41px] relative left-[17px] h-[42px] flex items-center justify-center ">
+          <div className="flex items-center w-full">
+            <div className="bg-[#16a3b7] w-[41px] h-[42px] flex items-center justify-center relative left-[17px]">
               <img src="notepad.png" alt="" className="w-[25px] h-[25px]" />
             </div>
             <input
@@ -133,7 +116,7 @@ export const Todolist = () => {
                 toggle
                   ? "border border-white text-white"
                   : "bg-white border-black border text-black"
-              } border border-black outline-none  p-2 ml-4 w-[650px]`}
+              } border outline-none p-2 ml-4 w-full`}
               placeholder="Enter your todo here..."
               value={inputvalue}
               onChange={handleInputChange}
@@ -141,22 +124,22 @@ export const Todolist = () => {
           </div>
           <button
             onClick={addTask}
-            className="bg-[#16a3b7] text-white font-bold w-[580px] h-[41px]"
+            className="bg-[#16a3b7] text-white font-bold w-full h-[41px]"
           >
             {editId !== null ? "Update Task" : "Add New Task"}
           </button>
         </div>
 
-        <div className="mt-2 flex items-center justify-between flex-col">
-          <h1 className="text-3xl font-bold">Todo List</h1>
+        <div className="mt-2 flex items-center justify-between flex-col w-full max-w-2xl">
+          <h1 className="text-3xl font-bold text-center">Todo List</h1>
           {todos.length === 0 ? (
-            <h1 className="text-red-500 mt-4 font-bold">No todo is present</h1>
+            <h1 className="text-red-500 mt-4 font-bold text-center">No todo is present</h1>
           ) : (
             currentTodos.map((todo, index) => {
               return (
                 <div
                   key={index}
-                  className="mt-6 relative flex items-center justify-center flex-col gap-4"
+                  className="mt-6 relative flex items-center justify-center flex-col gap-4 w-full"
                 >
                   <div
                     className={`${
@@ -164,7 +147,7 @@ export const Todolist = () => {
                         ? "border border-white text-white"
                         : "bg-white border-black border text-black"
                     }
-                  border border-black w-[700px] h-[45px] p-2 flex items-center pl-6`}
+                  border w-full p-2 flex items-center pl-6 relative`}
                   >
                     <span
                       className={`text-[20px] ${
@@ -173,7 +156,7 @@ export const Todolist = () => {
                     >
                       {todo.name}
                     </span>
-                    <div className=" flex gap-4 absolute right-[20px] top-[10px]">
+                    <div className="flex gap-4 absolute right-[20px] top-[10px]">
                       <IoIosCheckboxOutline
                         onClick={() => todocompleted(todo.id)}
                         style={{ color: "green", fontSize: "24px", cursor: "pointer" }}
@@ -195,7 +178,7 @@ export const Todolist = () => {
         </div>
 
         {todos.length > todosPerPage && (
-          <div className="flex gap-6 mt-6">
+          <div className="flex flex-wrap gap-6 mt-6 justify-center items-center w-full max-w-2xl">
             <button
               onClick={prevPage}
               className="bg-[#16a3b7] text-white px-4 py-2 rounded disabled:opacity-50"
@@ -218,7 +201,7 @@ export const Todolist = () => {
 
         <div
           onClick={clearTodos}
-          className="bg-[#16a3b7] text-white font-bold w-[600px] h-[41px] flex items-center justify-center mt-10 mb-10 cursor-pointer"
+          className="bg-[#16a3b7] text-white font-bold w-full max-w-2xl h-[41px] flex items-center justify-center mt-10 mb-10 cursor-pointer"
         >
           Clear All
         </div>
